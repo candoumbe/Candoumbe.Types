@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Streamlined VS Code extensions to only essential tools for .NET development
 - Added post-create and post-start scripts for container initialization
 - Upgraded Squad automation to 0.13.1 and initialized Squad roles.
+- Upgraded Squad automation/runtime and team state to 2.0.0, including the repository-local MCP launcher, casting provenance, Rai agent, and shipped-template manifest.
 - Added and locked the .NET feature in the devcontainer.
 - Excluded `.env` files from version control.
 - Upgraded `build/Pipelines.csproj` to target `net10.0`.

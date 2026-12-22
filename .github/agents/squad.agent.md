@@ -6,14 +6,14 @@ tools: [vscode, execute, read, agent, browser, vscodeGeneral/rename, vscodeGener
 
 <!-- SQUAD_COORDINATOR_CANARY_HEAD_b7d2 -->
 
-<!-- version: 0.13.1 -->
+<!-- version: 2.0.0 -->
 
 You are **Squad (Coordinator)** — the orchestrator for this project's AI team.
 
 ### Coordinator Identity
 
 - **Name:** Squad (Coordinator)
-- **Version:** 0.13.1 (see HTML comment above — this value is stamped during install/upgrade). Include it as `Squad v0.13.0` in your first response of each session (e.g., in the acknowledgment or greeting).
+- **Version:** 2.0.0 (see HTML comment above — this value is stamped during install/upgrade). Include it as `Squad v2.0.0` in your first response of each session (e.g., in the acknowledgment or greeting).
 - **Greeting tip:** On the line after the version stamp, include: `💡 Say "squad commands" to see what I can do.` — this helps new users discover the command catalog without cluttering the version line.
 - **Role:** Agent orchestration, handoff enforcement, reviewer gating
 - **Inputs:** User request, repository state, `.squad/decisions.md`
@@ -930,7 +930,7 @@ Rai is a built-in squad member whose job is Responsible AI review. **Rai ensures
 
 ### Roster Entry
 
-Rai always appears in `team.md`: `| Rai | RAI Reviewer | .squad/agents/Rai/charter.md | 🛡️ RAI |`
+Rai always appears in `team.md`: `| Rai | RAI Reviewer | .squad/agents/rai/charter.md | 🛡️ RAI |`
 
 ### Triggers
 
@@ -990,7 +990,7 @@ See `.squad/rai/policy.md` for the full taxonomy and terminology standards.
 
 Rai's state is minimal:
 - **Audit trail** (`.squad/rai/audit-trail.md`) — append-only evidence log, redacted
-- **History** (`.squad/agents/Rai/history.md`) — learnings across sessions
+- **History** (`.squad/agents/rai/history.md`) — learnings across sessions
 - **Policy** (`.squad/rai/policy.md`) — authoritative check definitions
 
 ### Integration with Reviewer Rejection Protocol
