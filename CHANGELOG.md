@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgraded Squad automation to 0.13.1 and initialized Squad roles.
 - Upgraded Squad automation/runtime and team state to 2.0.0, including the repository-local MCP launcher, casting provenance, Rai agent, and shipped-template manifest.
 - Updated the devcontainer lockfile for Copilot CLI 1.1.4 and Node feature 2.1.2.
+- Configured the devcontainer chat to use interactive mode with assisted approvals by default.
 - Added and locked the .NET feature in the devcontainer.
 - Excluded `.env` files from version control.
 - Upgraded `build/Pipelines.csproj` to target `net10.0`.
