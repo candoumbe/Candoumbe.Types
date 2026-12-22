@@ -1,12 +1,89 @@
 {
+  "schema": "squad-agent-provenance/v1",
+  "schema_version": 1,
+  "revision": 1,
+  "generated_at": "2026-12-21T15:49:17.041Z",
   "agents": {
-    "lead": { "persistent_name": "Lead", "universe": "descriptive", "created_at": "2026-09-09T11:13:32+0000", "legacy_named": false, "status": "active" },
-    "build": { "persistent_name": "Build", "universe": "descriptive", "created_at": "2026-09-09T11:13:32+0000", "legacy_named": false, "status": "active" },
-    "tester": { "persistent_name": "Tester", "universe": "descriptive", "created_at": "2026-09-09T11:13:32+0000", "legacy_named": false, "status": "active" },
-    "security": { "persistent_name": "Security", "universe": "descriptive", "created_at": "2026-09-09T11:13:32+0000", "legacy_named": false, "status": "active" },
-    "scribe": { "persistent_name": "Scribe", "universe": "descriptive", "created_at": "2026-09-09T11:13:32+0000", "legacy_named": false, "status": "active" },
-    "ralph": { "persistent_name": "Ralph", "universe": "descriptive", "created_at": "2026-09-09T11:13:32+0000", "legacy_named": false, "status": "active" },
-    "Rai": { "persistent_name": "Rai", "universe": "descriptive", "created_at": "2026-09-09T11:13:32+0000", "legacy_named": false, "status": "active" },
-    "fact-checker": { "persistent_name": "Fact Checker", "universe": "descriptive", "created_at": "2026-09-09T11:13:32+0000", "legacy_named": false, "status": "active" }
-  }
+    "lead": {
+      "persistent_name": "Lead",
+      "universe": "descriptive",
+      "created_at": "2026-09-09T11:13:32+0000",
+      "legacy_named": false,
+      "status": "active",
+      "display_name": "Lead",
+      "role": "lead",
+      "updated_at": "2026-09-09T11:13:32+0000"
+    },
+    "build": {
+      "persistent_name": "Build",
+      "universe": "descriptive",
+      "created_at": "2026-09-09T11:13:32+0000",
+      "legacy_named": false,
+      "status": "active",
+      "display_name": "Build",
+      "role": "build",
+      "updated_at": "2026-09-09T11:13:32+0000"
+    },
+    "tester": {
+      "persistent_name": "Tester",
+      "universe": "descriptive",
+      "created_at": "2026-09-09T11:13:32+0000",
+      "legacy_named": false,
+      "status": "active",
+      "display_name": "Tester",
+      "role": "tester",
+      "updated_at": "2026-09-09T11:13:32+0000"
+    },
+    "security": {
+      "persistent_name": "Security",
+      "universe": "descriptive",
+      "created_at": "2026-09-09T11:13:32+0000",
+      "legacy_named": false,
+      "status": "active",
+      "display_name": "Security",
+      "role": "security",
+      "updated_at": "2026-09-09T11:13:32+0000"
+    },
+    "scribe": {
+      "persistent_name": "Scribe",
+      "universe": "descriptive",
+      "created_at": "2026-09-09T11:13:32+0000",
+      "legacy_named": false,
+      "status": "active",
+      "display_name": "Scribe",
+      "role": "scribe",
+      "updated_at": "2026-09-09T11:13:32+0000"
+    },
+    "ralph": {
+      "persistent_name": "Ralph",
+      "universe": "descriptive",
+      "created_at": "2026-09-09T11:13:32+0000",
+      "legacy_named": false,
+      "status": "active",
+      "display_name": "Ralph",
+      "role": "ralph",
+      "updated_at": "2026-09-09T11:13:32+0000"
+    },
+    "rai": {
+      "persistent_name": "Rai",
+      "universe": "descriptive",
+      "created_at": "2026-09-09T11:13:32+0000",
+      "legacy_named": false,
+      "status": "active",
+      "display_name": "Rai",
+      "role": "rai",
+      "updated_at": "2026-09-09T11:13:32+0000"
+    },
+    "fact-checker": {
+      "persistent_name": "Fact Checker",
+      "universe": "descriptive",
+      "created_at": "2026-09-09T11:13:32+0000",
+      "legacy_named": false,
+      "status": "active",
+      "display_name": "Fact Checker",
+      "role": "fact-checker",
+      "updated_at": "2026-09-09T11:13:32+0000"
+    }
+  },
+  "transaction_id": "dc09ffb6-9162-4d80-9a2a-d9360cccc07d"
 }
