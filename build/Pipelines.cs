@@ -13,6 +13,7 @@ using Fallout.Common.Tooling;
 using Fallout.Common.Tools.Codecov;
 using Fallout.Common.Tools.DotNet;
 using Fallout.Common.Tools.GitHub;
+using Fallout.Solutions;
 using static Fallout.Common.Tools.DotNet.DotNetTasks;
 
 [GitHubActions("integration", GitHubActionsImage.Ubuntu2204,
@@ -167,11 +168,11 @@ public class Pipelines : EnhancedBuild,
     ICanRegenerateGitHubWorkflows
 {
     [Required]
-    [Solution]
-    public Solution Solution;
+    [Fallout.Solutions.Solution]
+    public Fallout.Common.ProjectModel.Solution Solution;
 
     ///<inheritdoc/>
-    Solution IHaveSolution.Solution => Solution;
+    Fallout.Common.ProjectModel.Solution IHaveSolution.Solution => Solution;
 
     public static int Main() => Execute<Pipelines>(x => ((ICompile)x).Compile);
 
