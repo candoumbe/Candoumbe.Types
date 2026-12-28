@@ -65,10 +65,30 @@ public record DateOnlyRange : Range<DateOnly>, IRange<DateOnlyRange, DateOnly>, 
         => Recurrence.GetOccurrences(start, end, type);
 
     /// <summary>
+    /// Gets occurrences within the specified bounds using the specified leap-day behavior.
+    /// </summary>
+    /// <param name="start">The inclusive start date.</param>
+    /// <param name="end">The inclusive end date.</param>
+    /// <param name="type">The recurrence frequency.</param>
+    /// <param name="leapDayBehavior">How yearly recurrences starting on February 29 handle non-leap years.</param>
+    /// <returns>The occurrences in the range.</returns>
+    public static IEnumerable<DateOnly> GetOccurrences(DateOnly start, DateOnly end, RecurrenceType type, LeapDayBehavior leapDayBehavior)
+        => Recurrence.GetOccurrences(start, end, type, leapDayBehavior);
+
+    /// <summary>
     /// Gets occurrences at the requested recurrence frequency within this range.
     /// </summary>
     public IEnumerable<DateOnly> GetOccurrences(RecurrenceType type)
         => Recurrence.GetOccurrences(Start, End, type);
+
+    /// <summary>
+    /// Gets occurrences within this range using the specified leap-day behavior.
+    /// </summary>
+    /// <param name="type">The recurrence frequency.</param>
+    /// <param name="leapDayBehavior">How yearly recurrences starting on February 29 handle non-leap years.</param>
+    /// <returns>The occurrences in the range.</returns>
+    public IEnumerable<DateOnly> GetOccurrences(RecurrenceType type, LeapDayBehavior leapDayBehavior)
+        => Recurrence.GetOccurrences(Start, End, type, leapDayBehavior);
 
     ///<inheritdoc/>
     public sealed override string ToString() => $"{Start} - {End}";

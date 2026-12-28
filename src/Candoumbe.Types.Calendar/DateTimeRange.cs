@@ -103,52 +103,30 @@ public record DateTimeRange : Range<DateTime>, IFormattable, IComparable<DateTim
         => Recurrence.GetOccurrences(start, end, type);
 
     /// <summary>
+    /// Gets occurrences within the specified bounds using the specified leap-day behavior.
+    /// </summary>
+    /// <param name="start">The inclusive start value.</param>
+    /// <param name="end">The inclusive end value.</param>
+    /// <param name="type">The recurrence frequency.</param>
+    /// <param name="leapDayBehavior">How yearly recurrences starting on February 29 handle non-leap years.</param>
+    /// <returns>The occurrences in the range.</returns>
+    public static IEnumerable<DateTime> GetOccurrences(DateTime start, DateTime end, RecurrenceType type, LeapDayBehavior leapDayBehavior)
+        => Recurrence.GetOccurrences(start, end, type, leapDayBehavior);
+
+    /// <summary>
     /// Gets occurrences at the requested recurrence frequency within this range.
     /// </summary>
     public IEnumerable<DateTime> GetOccurrences(RecurrenceType type)
-    {
-        if (Start > End)
-        {
-            throw new ArgumentOutOfRangeException(nameof(Start), "Start cannot be after End.");
-        }
+        => Recurrence.GetOccurrences(Start, End, type);
 
-        DateTime current = Start;
-        int occurrenceIndex = 1;
-        while (true)
-        {
-            yield return current;
-            if (current == End)
-            {
-                yield break;
-            }
-
-            DateTime next;
-            try
-            {
-                next = type switch
-                {
-                    RecurrenceType.Hourly => Start.AddHours(occurrenceIndex),
-                    RecurrenceType.Daily => Start.AddDays(occurrenceIndex),
-                    RecurrenceType.Weekly => Start.AddDays(occurrenceIndex * 7),
-                    RecurrenceType.Monthly => Start.AddMonths(occurrenceIndex),
-                    RecurrenceType.Yearly => Start.AddYears(occurrenceIndex),
-                    _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unsupported recurrence type.")
-                };
-            }
-            catch (ArgumentOutOfRangeException)
-            {
-                yield break;
-            }
-
-            if (next <= current || next > End)
-            {
-                yield break;
-            }
-
-            current = next;
-            occurrenceIndex++;
-        }
-    }
+    /// <summary>
+    /// Gets occurrences within this range using the specified leap-day behavior.
+    /// </summary>
+    /// <param name="type">The recurrence frequency.</param>
+    /// <param name="leapDayBehavior">How yearly recurrences starting on February 29 handle non-leap years.</param>
+    /// <returns>The occurrences in the range.</returns>
+    public IEnumerable<DateTime> GetOccurrences(RecurrenceType type, LeapDayBehavior leapDayBehavior)
+        => Recurrence.GetOccurrences(Start, End, type, leapDayBehavior);
 
     /// <summary>
     /// Expands the current so that the resulting <see cref="DateTimeRange"/> spans over both current and <paramref name="other"/>.
