@@ -51,7 +51,7 @@ flowchart TD
     Frequency -->|Daily| Day[Start + N days]
     Frequency -->|Weekly| Week[Start + N x 7 days]
     Frequency -->|Monthly| Month[Start + N months]
-    Frequency -->|Yearly| Year[Start + N years]
+    Frequency -->|Yearly| Year[Start + N years, subject to leap-day rules]
     Hour --> InRange{Occurrence within range?}
     Day --> InRange
     Week --> InRange
@@ -101,14 +101,38 @@ month is shorter.
 
 ## Yearly recurrence
 
+For yearly recurrences starting on February 29, `LeapDayBehavior` determines
+the occurrence in non-leap years:
+
+- `February28`: use February 28.
+- `March1`: use March 1.
+- `NextLeapYear`: skip to the next February 29.
+
+All three options return to February 29 in a leap year. They do not affect
+other start dates or frequencies.
+
 ```mermaid
-timeline
-    title Yearly recurrence
-    2024-02-29 : First occurrence
-    2025-02-28 : +1 year
-    2026-02-28 : +2 years
-    2028-02-29 : +4 years
+flowchart LR
+    Start["2024-02-29"] -->|February28| Previous["2025-02-28"]
+    Start -->|March1| Next["2025-03-01"]
+    Start -->|NextLeapYear| Leap["2028-02-29"]
 ```
+
+Select the behavior when generating occurrences:
+
+```csharp
+DateTimeRange range = new(
+    new DateTime(2024, 2, 29, 12, 30, 0),
+    new DateTime(2028, 2, 29, 12, 30, 0));
+
+IEnumerable<DateTime> occurrences =
+    range.GetOccurrences(RecurrenceType.Yearly, LeapDayBehavior.March1);
+```
+
+The same option is available for `DateOnlyRange`, the static range methods,
+and `Recurrence.GetOccurrences`. Without an explicit option, `DateOnly`
+recurrences default to `February28` and `DateTime` recurrences default to
+`NextLeapYear`.
 
 ## API names
 
