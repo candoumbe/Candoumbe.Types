@@ -3,6 +3,7 @@
 #if NET6_0_OR_GREATER
 
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using Candoumbe.Types.Core;
 
@@ -56,6 +57,18 @@ public record DateOnlyRange : Range<DateOnly>, IRange<DateOnlyRange, DateOnly>, 
     /// <param name="date">The desired lower limit</param>
     /// <returns>a <see cref="DateOnlyRange"/> that starts from <paramref name="date"/>.</returns>
     public static DateOnlyRange DownTo(DateOnly date) => new(date, DateOnly.MaxValue);
+
+    /// <summary>
+    /// Gets occurrences at the requested recurrence frequency within the specified bounds.
+    /// </summary>
+    public static IEnumerable<DateOnly> GetOccurrences(DateOnly start, DateOnly end, RecurrenceType type)
+        => Recurrence.GetOccurrences(start, end, type);
+
+    /// <summary>
+    /// Gets occurrences at the requested recurrence frequency within this range.
+    /// </summary>
+    public IEnumerable<DateOnly> GetOccurrences(RecurrenceType type)
+        => Recurrence.GetOccurrences(Start, End, type);
 
     ///<inheritdoc/>
     public sealed override string ToString() => $"{Start} - {End}";

@@ -2,6 +2,7 @@
 // Licenced under GNU General Public Licence, version 3.0"
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Bogus;
@@ -21,6 +22,26 @@ namespace Candoumbe.Types.Calendar.UnitTests;
 public class DateTimeRangeTests(ITestOutputHelper outputHelper)
 {
     private static readonly Faker s_faker = new();
+
+    [Fact]
+    public void GetOccurrences_should_include_inclusive_bounds_for_hourly_recurrence()
+    {
+        // Arrange
+        DateTimeRange range = new(
+            new DateTime(2024, 1, 1, 10, 0, 0),
+            new DateTime(2024, 1, 1, 13, 0, 0));
+
+        // Act
+        IEnumerable<DateTime> occurrences = range.GetOccurrences(RecurrenceType.Hourly);
+
+        // Assert
+        occurrences.Should()
+                   .Equal(
+                       new DateTime(2024, 1, 1, 10, 0, 0),
+                       new DateTime(2024, 1, 1, 11, 0, 0),
+                       new DateTime(2024, 1, 1, 12, 0, 0),
+                       new DateTime(2024, 1, 1, 13, 0, 0));
+    }
 
     [Property(Arbitrary = [typeof(ValueGenerators)])]
     public void Given_start_gt_end_Constructor_should_feed_Properties_accordingly(DateTime start)
