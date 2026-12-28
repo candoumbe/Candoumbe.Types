@@ -7,7 +7,7 @@
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/Candoumbe.Types.sln",
+                "${workspaceFolder}/Candoumbe.Types.slnx",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
@@ -19,7 +19,7 @@
             "type": "process",
             "args": [
                 "publish",
-                "${workspaceFolder}/Candoumbe.Types.sln",
+                "${workspaceFolder}/Candoumbe.Types.slnx",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
@@ -33,7 +33,7 @@
                 "watch",
                 "run",
                 "--project",
-                "${workspaceFolder}/Candoumbe.Types.sln"
+                "${workspaceFolder}/Candoumbe.Types.slnx"
             ],
             "problemMatcher": "$msCompile"
         }

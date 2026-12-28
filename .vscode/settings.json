@@ -1,4 +1,4 @@
 {
-    "dotnet.defaultSolution": "Candoumbe.Types.sln",
+    "dotnet.defaultSolution": "Candoumbe.Types.slnx",
     "chat.newSession.defaultMode": "Squad"
 }
