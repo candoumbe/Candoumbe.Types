@@ -14,7 +14,6 @@
     <PackageVersion Include="FsCheck.Xunit.v3" Version="3.6.1" />
     <PackageVersion Include="Microsoft.Bcl.Memory" Version="10.0.16"/>
     <PackageVersion Include="Microsoft.Extensions.Primitives" Version="9.0.23" Condition="'$(TargetFramework)' == 'net8.0'"  />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="NodaTime.Bogus" Version="3.0.2" />
     <PackageVersion Include="NuGet.Packaging" Version="6.14.4" />
     <PackageVersion Include="Optional" Version="4.0.0" />
@@ -23,8 +22,7 @@
     <PackageVersion Include="TngTech.ArchUnitNET.xUnitV3" Version="0.13.5"/>
     <PackageVersion Include="Stateless" Version="5.21.0" />
     <PackageVersion Include="Ultimately" Version="3.0.0" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
-    <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
   <ItemGroup Condition="'$(IsTestProject)' == 'false'">
     <PackageVersion Include="DotNet.ReproducibleBuilds" Version="1.2.39" />
