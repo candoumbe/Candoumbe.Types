@@ -8,13 +8,12 @@ using FsCheck;
 using FsCheck.Fluent;
 using FsCheck.Xunit;
 using Xunit;
-using Xunit.Abstractions;
-using Xunit.Categories;
 
 namespace Candoumbe.Types.Numerics.UnitTests;
 
-[UnitTest]
-[Feature(nameof(Numerics))]
+[Trait("Category", "UnitTest")]
+[Trait("Category", "Feature")]
+[Trait("Feature", nameof(Numerics))]
 public class NonNegativeLongTests
 {
     private static readonly Faker Faker = new();

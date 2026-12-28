@@ -12,14 +12,12 @@ using FsCheck.Experimental;
 using FsCheck.Xunit;
 using Microsoft.Extensions.Primitives;
 using Xunit;
-using Xunit.Abstractions;
-using Xunit.Categories;
 using ReplacePredicateByReadOnlyMemory = (System.Func<char, bool> Predicate, System.ReadOnlyMemory<char> NewValue);
 using ReplacePredicateByChar = (System.Func<char, bool> Predicate, char NewValue);
 
 namespace Candoumbe.Types.Strings.UnitTests;
 
-[UnitTest]
+[Trait("Category", "UnitTest")]
 public class StringSegmentLinkedListTests(ITestOutputHelper outputHelper)
 {
     private static readonly Faker s_faker = new();
@@ -202,7 +200,7 @@ public class StringSegmentLinkedListTests(ITestOutputHelper outputHelper)
 
     [Theory]
     [MemberData(nameof(ReplaceCharByCharCases))]
-    public void Given_a_initial_list_When_replacing_a_character_that_exists_in_one_of_its_node_Then_the_string_should_be_updated(StringSegmentLinkedList initialList, (char oldChar, char newChar) replacement, string expected)
+    public void Given_a_initial_list_When_replacing_a_character_that_exists_in_one_of_its_node_Then_the_string_should_be_updated_with_character_replacement(StringSegmentLinkedList initialList, (char oldChar, char newChar) replacement, string expected)
     {
         // Act
         StringSegmentLinkedList actualList = initialList.Replace(replacement.oldChar, replacement.newChar);
@@ -223,7 +221,7 @@ public class StringSegmentLinkedListTests(ITestOutputHelper outputHelper)
 
     [Theory]
     [MemberData(nameof(ReplaceCharByStringCases))]
-    public void Given_a_initial_list_When_replacing_a_character_that_exists_in_one_of_its_node_Then_the_string_should_be_updated(StringSegmentLinkedList initialList, (char oldChar, string newString) replacement, string expected)
+    public void Given_a_initial_list_When_replacing_a_character_that_exists_in_one_of_its_node_Then_the_string_should_be_updated_with_string_replacement(StringSegmentLinkedList initialList, (char oldChar, string newString) replacement, string expected)
     {
         // Act
         StringSegmentLinkedList actualList = initialList.Replace(replacement.oldChar, replacement.newString);
@@ -487,7 +485,7 @@ public class StringSegmentLinkedListTests(ITestOutputHelper outputHelper)
 
     [Theory]
     [MemberData(nameof(IsEquivalentToCases))]
-    public void Given_left_and_right_lists_Equals_should_behave_as_expected(StringSegmentLinkedList left, StringSegmentLinkedList right, IEqualityComparer<char> comparer, bool expectedResult, string reason)
+    public void Given_left_and_right_lists_Equals_should_behave_as_expected_with_comparer(StringSegmentLinkedList left, StringSegmentLinkedList right, IEqualityComparer<char> comparer, bool expectedResult, string reason)
     {
         // Arrange
         string leftValue = $"[{string.Join(',', left.Select(node => $"[{node}]"))}]";
@@ -572,7 +570,7 @@ public class StringSegmentLinkedListTests(ITestOutputHelper outputHelper)
 
     [Theory]
     [MemberData(nameof(EqualsCases))]
-    public void Given_left_and_right_lists_Equals_should_behave_as_expected(StringSegmentLinkedList left, StringSegmentLinkedList right, bool expectedResult, string reason)
+    public void Given_left_and_right_lists_Equals_should_behave_as_expected_with_default_comparer(StringSegmentLinkedList left, StringSegmentLinkedList right, bool expectedResult, string reason)
     {
         // Arrange
         string leftValue = $"[{string.Join(',', left.Select(node => $"[{node}]"))}]";
@@ -612,7 +610,7 @@ public class StringSegmentLinkedListTests(ITestOutputHelper outputHelper)
 
     [Theory]
     [MemberData(nameof(ReplacePredicateByCharCases))]
-    public void Given_a_StringSegmentLinkedList_When_replacing_a_char_using_a_predicate_Then_the_result_should_match_expectation(StringSegmentLinkedList input, ReplacePredicateByChar replacement, StringSegmentLinkedList expected)
+    public void Given_a_StringSegmentLinkedList_When_replacing_a_char_using_a_predicate_Then_the_result_should_match_expectation_with_character_replacement(StringSegmentLinkedList input, ReplacePredicateByChar replacement, StringSegmentLinkedList expected)
     {
         // Act
         StringSegmentLinkedList actual = input.Replace(replacement.Predicate, replacement.NewValue);
@@ -640,7 +638,7 @@ public class StringSegmentLinkedListTests(ITestOutputHelper outputHelper)
 
     [Theory]
     [MemberData(nameof(ReplacePredicateByReadOnlySpanCases))]
-    public void Given_a_StringSegmentLinkedList_When_replacing_a_char_using_a_predicate_Then_the_result_should_match_expectation(StringSegmentLinkedList input, ReplacePredicateByReadOnlyMemory replacement, StringSegmentLinkedList expected)
+    public void Given_a_StringSegmentLinkedList_When_replacing_a_char_using_a_predicate_Then_the_result_should_match_expectation_with_memory_replacement(StringSegmentLinkedList input, ReplacePredicateByReadOnlyMemory replacement, StringSegmentLinkedList expected)
     {
         // Act
         StringSegmentLinkedList actual = input.Replace(replacement.Predicate, replacement.NewValue.Span);

@@ -13,15 +13,13 @@ using FsCheck;
 using FsCheck.Fluent;
 using FsCheck.Xunit;
 using Xunit;
-using Xunit.Abstractions;
-using Xunit.Categories;
 
 namespace Candoumbe.Types.Calendar.UnitTests;
 
-[UnitTest]
+[Trait("Category", "UnitTest")]
 public class MultiDateOnlyRangeTests(ITestOutputHelper outputHelper)
 {
-    public static TheoryData<IReadOnlyList<DateOnlyRange>, Expression<Func<MultiDateOnlyRange, bool>>> ConstructorCases
+    public static TheoryData<DateOnlyRange[], Expression<Func<MultiDateOnlyRange, bool>>> ConstructorCases
     {
         get =>
             new()

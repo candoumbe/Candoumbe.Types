@@ -6,7 +6,6 @@ using FsCheck;
 using FsCheck.Fluent;
 using FsCheck.Xunit;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace Candoumbe.Types.Numerics.UnitTests;
 

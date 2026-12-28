@@ -1,14 +1,15 @@
 <Project>
-  <Import Project=".\core.props" />
+  <Import Project="./core.props" />
   <PropertyGroup>
+    <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit.runner.visualstudio" />
-    <PackageReference Include="xunit.categories" />
+    <PackageReference Include="xunit.v3.mtp-off" />
     <PackageReference Include="FluentAssertions" />
-    <PackageReference Include="FsCheck.XUnit" />
+    <PackageReference Include="FsCheck.Xunit.v3" />
     <PackageReference Include="coverlet.msbuild" />
     <PackageReference Include="NodaTime.Bogus" />
     <PackageReference Include="Bogus" />

@@ -13,12 +13,10 @@ using FsCheck;
 using FsCheck.Fluent;
 using FsCheck.Xunit;
 using Xunit;
-using Xunit.Abstractions;
-using Xunit.Categories;
 
 namespace Candoumbe.Types.Calendar.UnitTests;
 
-[UnitTest]
+[Trait("Category", "UnitTest")]
 public class DateTimeRangeTests(ITestOutputHelper outputHelper)
 {
     private static readonly Faker s_faker = new();

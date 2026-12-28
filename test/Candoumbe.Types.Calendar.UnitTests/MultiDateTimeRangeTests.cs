@@ -11,19 +11,17 @@ using FluentAssertions.Extensions;
 using FsCheck;
 using FsCheck.Xunit;
 using Xunit;
-using Xunit.Abstractions;
-using Xunit.Categories;
 
 namespace Candoumbe.Types.Calendar.UnitTests;
 
-[UnitTest]
+[Trait("Category", "UnitTest")]
 public class MultiDateTimeRangeTests(ITestOutputHelper outputHelper)
 {
-    public static TheoryData<IEnumerable<DateTimeRange>, Expression<Func<MultiDateTimeRange, bool>>> ConstructorCases
+    public static TheoryData<DateTimeRange[], Expression<Func<MultiDateTimeRange, bool>>> ConstructorCases
     {
         get
         {
-            return new TheoryData<IEnumerable<DateTimeRange>, Expression<Func<MultiDateTimeRange, bool>>>
+            return new TheoryData<DateTimeRange[], Expression<Func<MultiDateTimeRange, bool>>>
             {
                 {
                     [],
