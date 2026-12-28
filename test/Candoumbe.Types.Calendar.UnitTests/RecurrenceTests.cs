@@ -7,11 +7,10 @@ using System.Linq;
 using FluentAssertions;
 using FluentAssertions.Extensions;
 using Xunit;
-using Xunit.Categories;
 
 namespace Candoumbe.Types.Calendar.UnitTests;
 
-[UnitTest]
+[Trait("Category", "UnitTest")]
 public class RecurrenceTests
 {
     public static IEnumerable<object[]> DateOnlyCases =>

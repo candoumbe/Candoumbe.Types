@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using Candoumbe.Types.Numerics.UnitTests.Generators;
 using Xunit;
-using Xunit.Abstractions;
 using FsCheck;
 using FsCheck.Fluent;
 using FsCheck.Xunit;
