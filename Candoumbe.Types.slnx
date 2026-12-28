@@ -1,0 +1,40 @@
+<Solution>
+  <Folder Name="/.config/">
+    <File Path=".config/dotnet-tools.json" />
+  </Folder>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/ISSUE_TEMPLATE/">
+    <File Path=".github/ISSUE_TEMPLATE/bug_report.md" />
+    <File Path=".github/ISSUE_TEMPLATE/feature_request.md" />
+  </Folder>
+  <Folder Name="/build/">
+    <Project Path="build/Pipelines.csproj">
+      <Build Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Candoumbe.Types.Calendar/Candoumbe.Types.Calendar.csproj" />
+    <Project Path="src/Candoumbe.Types.Core/Candoumbe.Types.Core.csproj" />
+    <Project Path="src/Candoumbe.Types.Numerics/Candoumbe.Types.Numerics.csproj" />
+    <Project Path="src/Candoumbe.Types.Strings/Candoumbe.Types.Strings.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Candoumbe.Types.ArchitecturalTests/Candoumbe.Types.ArchitecturalTests.csproj" />
+    <Project Path="test/Candoumbe.Types.Calendar.UnitTests/Candoumbe.Types.Calendar.UnitTests.csproj" />
+    <Project Path="test/Candoumbe.Types.Numerics.UnitTests/Candoumbe.Types.Numerics.UnitTests.csproj" />
+    <Project Path="test/Candoumbe.Types.Strings.PerformanceTests/Candoumbe.Types.Strings.PerformanceTests.csproj" />
+    <Project Path="test/Candoumbe.Types.Strings.UnitTests/Candoumbe.Types.Strings.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/Éléments de solution/">
+    <File Path=".gitignore" />
+    <File Path="CHANGELOG.md" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="core.props" />
+    <File Path="GitVersion.yml" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="renovate.json" />
+    <File Path="tests.props" />
+  </Folder>
+</Solution>

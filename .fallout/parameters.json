@@ -1,5 +1,5 @@
 {
   "$schema": "build.schema.json",
-  "Solution": "Candoumbe.Types.sln",
+  "Solution": "Candoumbe.Types.slnx",
   "BuildProjectFile": "./build/Pipelines.csproj"
 }

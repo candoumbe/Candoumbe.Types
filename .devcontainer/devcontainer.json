@@ -33,7 +33,7 @@
         "github.vscode-github-actions"
       ],
       "settings": {
-        "dotnet.defaultSolution": "Candoumbe.Types.sln",
+        "dotnet.defaultSolution": "Candoumbe.Types.slnx",
         "chat.tools.compressOutput.enabled": true,
         "chat.tools.riskAssessment.enabled": true,
         "chat.permissions.default": "autoApprove",
