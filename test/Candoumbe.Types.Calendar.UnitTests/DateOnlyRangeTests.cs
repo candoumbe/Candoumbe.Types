@@ -20,6 +20,42 @@ public class DateOnlyRangeTests(ITestOutputHelper outputHelper)
 {
     private static readonly Faker s_faker = new();
 
+    [Fact]
+    public void GetOccurrences_should_include_inclusive_bounds_for_weekly_recurrence()
+    {
+        // Arrange
+        DateOnlyRange range = new(new DateOnly(2024, 1, 1), new DateOnly(2024, 1, 22));
+
+        // Act
+        IEnumerable<DateOnly> occurrences = range.GetOccurrences(RecurrenceType.Weekly);
+
+        // Assert
+        occurrences.Should()
+                   .Equal(
+                       new DateOnly(2024, 1, 1),
+                       new DateOnly(2024, 1, 8),
+                       new DateOnly(2024, 1, 15),
+                       new DateOnly(2024, 1, 22));
+    }
+
+    [Fact]
+    public void GetOccurrences_should_support_monthly_recurrence()
+    {
+        // Arrange
+        DateOnlyRange range = new(new DateOnly(2024, 1, 31), new DateOnly(2024, 4, 30));
+
+        // Act
+        IEnumerable<DateOnly> occurrences = range.GetOccurrences(RecurrenceType.Monthly);
+
+        // Assert
+        occurrences.Should()
+                   .Equal(
+                       new DateOnly(2024, 1, 31),
+                       new DateOnly(2024, 2, 29),
+                       new DateOnly(2024, 3, 31),
+                       new DateOnly(2024, 4, 30));
+    }
+
     [Property(Arbitrary = [typeof(ValueGenerators)])]
     public void Given_start_gt_end_Constructor_should_feed_Properties_accordingly(DateOnly start)
     {

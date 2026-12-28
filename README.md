@@ -87,6 +87,9 @@ All following features depend on [Candoumbe.Types.Core](https://nuget.org/packag
 - `DateTimeRange`: a datetime range represents a interval between two `DateTime`s
 - `DateOnlyRange`: an interval between two `DateOnly`s
 - `TimeOnlyRange`: an interval between two `TimeOnly`s
+- `Recurrence`: hourly, daily, weekly, monthly and yearly occurrences inside date and datetime ranges
+
+See [the recurrence documentation](./docs/recurrence.md) for examples and diagrams.
 
 ### Numerics
 

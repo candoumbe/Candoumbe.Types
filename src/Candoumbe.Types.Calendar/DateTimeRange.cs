@@ -2,6 +2,7 @@
 // Licenced under GNU General Public Licence, version 3.0"
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Candoumbe.Types.Core;
 
@@ -94,6 +95,38 @@ public record DateTimeRange : Range<DateTime>, IFormattable, IComparable<DateTim
     /// <param name="date">The desired upper limit</param>
     /// <returns>a <see cref="DateTimeRange"/> that spans from <paramref name="date"/>.</returns>
     public static DateTimeRange DownTo(DateTime date) => new(date, DateTime.MaxValue);
+
+    /// <summary>
+    /// Gets occurrences at the requested recurrence frequency within the specified bounds.
+    /// </summary>
+    public static IEnumerable<DateTime> GetOccurrences(DateTime start, DateTime end, RecurrenceType type)
+        => Recurrence.GetOccurrences(start, end, type);
+
+    /// <summary>
+    /// Gets occurrences within the specified bounds using the specified leap-day behavior.
+    /// </summary>
+    /// <param name="start">The inclusive start value.</param>
+    /// <param name="end">The inclusive end value.</param>
+    /// <param name="type">The recurrence frequency.</param>
+    /// <param name="leapDayBehavior">How yearly recurrences starting on February 29 handle non-leap years.</param>
+    /// <returns>The occurrences in the range.</returns>
+    public static IEnumerable<DateTime> GetOccurrences(DateTime start, DateTime end, RecurrenceType type, LeapDayBehavior leapDayBehavior)
+        => Recurrence.GetOccurrences(start, end, type, leapDayBehavior);
+
+    /// <summary>
+    /// Gets occurrences at the requested recurrence frequency within this range.
+    /// </summary>
+    public IEnumerable<DateTime> GetOccurrences(RecurrenceType type)
+        => Recurrence.GetOccurrences(Start, End, type);
+
+    /// <summary>
+    /// Gets occurrences within this range using the specified leap-day behavior.
+    /// </summary>
+    /// <param name="type">The recurrence frequency.</param>
+    /// <param name="leapDayBehavior">How yearly recurrences starting on February 29 handle non-leap years.</param>
+    /// <returns>The occurrences in the range.</returns>
+    public IEnumerable<DateTime> GetOccurrences(RecurrenceType type, LeapDayBehavior leapDayBehavior)
+        => Recurrence.GetOccurrences(Start, End, type, leapDayBehavior);
 
     /// <summary>
     /// Expands the current so that the resulting <see cref="DateTimeRange"/> spans over both current and <paramref name="other"/>.
