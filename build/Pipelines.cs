@@ -193,6 +193,12 @@ public class Pipelines : EnhancedBuild,
     ///<inheritdoc/>
     IEnumerable<Project> IUnitTest.UnitTestsProjects => this.Get<IHaveSolution>().Solution.GetAllProjects("*.UnitTests");
 
+    ///<inheritdoc/>
+    Configure<DotNetTestSettings, (Project project, string framework)> IUnitTest.ProjectUnitTestSettings => (settings, unitTestRunContext) => settings
+        .ResetProjectFile()
+        .ClearLoggers()
+        .SetProcessAdditionalArguments($"--project {unitTestRunContext.project.Path}");
+
 
     /// <summary>
     /// Architectural test projects
