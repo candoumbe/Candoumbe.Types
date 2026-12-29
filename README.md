@@ -108,6 +108,17 @@ A [StringSegmentLinkedList](./src/Candoumbe.Types.Strings/StringSegmentLinkedLis
 implementation
 that can be used to perform highly performant "replace"
 
+The multi-segment constructor accepts strings and `ReadOnlyMemory<char>`,
+including mixed types:
+
+```csharp
+var list = new StringSegmentLinkedList("Hello", " ".AsMemory(), "world");
+```
+
+Empty segments are ignored. Strings and memory retain their original backing
+storage. The single-segment constructor also accepts a `ReadOnlySpan<char>`,
+which it copies.
+
 ```mermaid
 classDiagram
     direction RL
