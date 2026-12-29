@@ -164,6 +164,42 @@ public sealed class StringSegmentLinkedList : IEnumerable<ReadOnlyMemory<char>>,
     }
 
     /// <summary>
+    /// Builds a list from memory segments.
+    /// </summary>
+    /// <param name="head">The first segment.</param>
+    /// <param name="others">Additional segments to append to the list.</param>
+    /// <remarks>Empty segments are ignored. The backing storage is retained without copying.</remarks>
+    public StringSegmentLinkedList(ReadOnlyMemory<char> head, params ReadOnlyMemory<char>[] others)
+        : this(head)
+    {
+        if (others is { Length: > 0 })
+        {
+            foreach (ReadOnlyMemory<char> value in others)
+            {
+                Append(value);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Builds a list from segments that may be strings or memory.
+    /// </summary>
+    /// <param name="head">The first segment.</param>
+    /// <param name="others">Additional segments to append to the list.</param>
+    /// <remarks>Empty segments are ignored. The backing storage is retained without copying.</remarks>
+    public StringSegmentLinkedList(StringSegmentValue head, params StringSegmentValue[] others)
+        : this(head.Value)
+    {
+        if (others is { Length: > 0 })
+        {
+            foreach (StringSegmentValue value in others)
+            {
+                Append(value.Value);
+            }
+        }
+    }
+
+    /// <summary>
     /// Appends <paramref name="value"/> to the end of the list.
     /// </summary>
     /// <param name="value">The value to append</param>

@@ -22,6 +22,111 @@ public class StringSegmentLinkedListTests(ITestOutputHelper outputHelper)
 {
     private static readonly Faker s_faker = new();
 
+    [Fact]
+    public void Constructor_accepts_mixed_segment_types_and_ignores_empty_segments()
+    {
+        // Arrange
+        string head = "head";
+        ReadOnlyMemory<char> middle = " middle ".AsMemory();
+
+        // Act
+        StringSegmentLinkedList list = new(head, "", middle, ReadOnlyMemory<char>.Empty, "tail");
+        int initialCount = list.Count;
+        string initialValue = list.ToStringValue();
+        list.Append("!");
+
+        // Assert
+        initialCount.Should().Be(3, because: "only non-empty segments should be stored");
+        initialValue.Should().Be("head middle tail", because: "mixed segments should retain their content and order");
+        list.ToStringValue().Should().Be("head middle tail!", because: "the constructed list should remain appendable");
+    }
+
+    [Fact]
+    public void Constructor_retains_memory_backing_storage()
+    {
+        // Arrange
+        char[] memoryBuffer = ['c', 'd'];
+        ReadOnlyMemory<char> memory = memoryBuffer.AsMemory(1, 1);
+
+        // Act
+        StringSegmentLinkedList list = new(memory, "start", memory, "end");
+        memoryBuffer[1] = 'y';
+
+        // Assert
+        list.ToStringValue().Should().Be("ystartyend", because: "memory slices should retain their backing storage without copying");
+    }
+
+    [Fact]
+    public void Constructor_ignores_empty_memory_head_with_mixed_segments()
+    {
+        // Arrange
+        ReadOnlyMemory<char> head = ReadOnlyMemory<char>.Empty;
+        ReadOnlyMemory<char> last = "second".AsMemory();
+
+        // Act
+        StringSegmentLinkedList list = new(head, "first", last);
+
+        // Assert
+        list.Count.Should().Be(2, because: "an empty head should not create a node");
+        list.ToStringValue().Should().Be("firstsecond", because: "the non-empty mixed segments should retain their order");
+    }
+
+    [Fact]
+    public void Constructor_accepts_existing_string_array()
+    {
+        // Arrange
+        string[] others = ["", "second"];
+
+        // Act
+        StringSegmentLinkedList list = new("first", others);
+
+        // Assert
+        list.Count.Should().Be(2, because: "the existing string-array constructor should ignore empty segments");
+        list.ToStringValue().Should().Be("firstsecond", because: "the existing string-array constructor should preserve the content");
+    }
+
+    [Fact]
+    public void Constructor_accepts_memory_array()
+    {
+        // Arrange
+        ReadOnlyMemory<char>[] others = ["first".AsMemory(), "second".AsMemory()];
+
+        // Act
+        StringSegmentLinkedList list = new(ReadOnlyMemory<char>.Empty, others);
+
+        // Assert
+        list.ToStringValue().Should().Be("firstsecond", because: "a memory array should preserve the content and order of its segments");
+    }
+
+    [Fact]
+    public void Constructor_accepts_null_string_array()
+    {
+        // Arrange
+        string head = "first";
+
+        // Act
+        StringSegmentLinkedList list = new(head, null);
+
+        // Assert
+        list.ToStringValue().Should().Be("first", because: "a null array of additional segments should leave the head unchanged");
+    }
+
+    [Fact]
+    public void Constructor_ignores_null_and_empty_mixed_segments()
+    {
+        // Arrange
+        string nullSegment = null;
+
+        // Act
+        StringSegmentLinkedList list = new(nullSegment, ReadOnlyMemory<char>.Empty, ReadOnlyMemory<char>.Empty);
+        int initialCount = list.Count;
+        list.Append("value");
+
+        // Assert
+        initialCount.Should().Be(0, because: "null and empty segments should not create nodes");
+        list.ToStringValue().Should().Be("value", because: "a list constructed from empty segments should remain appendable");
+    }
+
     [Property]
     public void Given_non_empty_string_segment_Then_constructor_should_initialize_properties(NonEmptyString stringGenerator)
     {
