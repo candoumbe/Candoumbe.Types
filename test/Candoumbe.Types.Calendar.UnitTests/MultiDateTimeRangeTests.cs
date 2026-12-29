@@ -450,7 +450,7 @@ public class MultiDateTimeRangeTests(ITestOutputHelper outputHelper)
         string actual = planning.ToString();
 
         // Assert
-        actual.Should().Be(expected);
+        actual.Should().Be(expected, reason);
     }
 
     [Property(Arbitrary = [typeof(ValueGenerators)])]
