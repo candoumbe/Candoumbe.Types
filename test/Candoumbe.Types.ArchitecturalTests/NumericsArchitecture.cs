@@ -23,12 +23,12 @@ public class NumericsArchitecture
     private static readonly Assembly s_stringsAssembly = typeof(StringSegmentLinkedList).Assembly;
     private static readonly Assembly s_coreAssembly = typeof(IRange<,>).Assembly;
 
-    private IObjectProvider<IType> NumberLayer => _.Types().That().ResideInAssembly(s_numbersAssembly);
-    private IObjectProvider<IType> CalendarLayer => _.Types().That().ResideInAssembly(s_calendarsAssembly);
-    private IObjectProvider<IType> StringsLayer => _.Types().That().ResideInAssembly(s_stringsAssembly);
-    private IObjectProvider<IType> CoreLayer => _.Types().That().ResideInAssembly(s_coreAssembly);
+    private static IObjectProvider<IType> NumberLayer => _.Types().That().ResideInAssembly(s_numbersAssembly);
+    private static IObjectProvider<IType> CalendarLayer => _.Types().That().ResideInAssembly(s_calendarsAssembly);
+    private static IObjectProvider<IType> StringsLayer => _.Types().That().ResideInAssembly(s_stringsAssembly);
+    private static IObjectProvider<IType> CoreLayer => _.Types().That().ResideInAssembly(s_coreAssembly);
 
-    private IObjectProvider<Class> NumericClasses => Classes()
+    private static IObjectProvider<Class> NumericClasses => Classes()
         .That()
         .Are(NumberLayer);
 
