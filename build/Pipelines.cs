@@ -196,7 +196,7 @@ public class Pipelines : EnhancedBuild,
     ///<inheritdoc/>
     Configure<DotNetTestSettings, (Project project, string framework)> IUnitTest.ProjectUnitTestSettings => (settings, unitTestRunContext) => settings
         .ResetProjectFile()
-        //.ClearLoggers()
+        .ClearLoggers()
         .SetProcessAdditionalArguments($"--project {unitTestRunContext.project.Path}");
 
 
