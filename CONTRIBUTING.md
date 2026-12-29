@@ -12,31 +12,67 @@ patches and features.
 
 ## Development Environment Setup
 
+### Prerequisites
+
+- [Git](https://git-scm.com/) to clone the repository.
+- For the Dev Container: [VS Code](https://code.visualstudio.com/),
+  [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker
+  Engine), and the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
+- For a local setup: the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0),
+  version 10.0.405. The repository pins this SDK in [`global.json`](./global.json);
+  installing only the .NET runtime is not enough.
+
 ### 🐳 Recommended: Using Dev Container
 
-The easiest way to contribute is using the **Dev Container** configuration, which provides a complete, consistent environment across all platforms (Windows, macOS, Linux).
+The Dev Container provides a consistent environment across Windows, macOS, and
+Linux. Clone the repository and open its folder in VS Code:
 
-#### Prerequisites
-- [VS Code](https://code.visualstudio.com/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop)
-- VS Code extension: **Remote - Containers** (`ms-vscode-remote.remote-containers`)
+```bash
+git clone https://github.com/candoumbe/Candoumbe.Types.git
+cd Candoumbe.Types
+code .
+```
 
-#### Quick Start
-1. Open this project in VS Code
-2. A notification appears → click **"Reopen in Container"**
-3. Wait for the initial build (5-10 minutes)
-4. You're ready to develop!
+When prompted, choose **Reopen in Container**. The first container build downloads
+the image and restores the project tools and dependencies; subsequent starts are
+faster. You do not need to install the .NET SDK on the host.
 
-**That's it!** No need to install .NET SDK, tools, or worry about version conflicts.
+The Dev Container configuration reads `.devcontainer/.env`, which is intentionally
+not tracked by Git. If it is missing from your clone, ask a maintainer for the
+required local file. Do not commit environment files or credentials.
 
 ### 💻 Local Setup (Alternative)
 
-If you prefer a local setup:
+If you prefer to work directly on your machine, clone the repository and verify
+that the pinned SDK is selected:
 
-1. Install [.NET SDK 10.0.103+](https://dotnet.microsoft.com/download)
-2. Clone the repository
-3. Run `dotnet restore` to restore dependencies
-4. Run `dotnet build` to compile
+```bash
+git clone https://github.com/candoumbe/Candoumbe.Types.git
+cd Candoumbe.Types
+dotnet --version
+```
+
+`dotnet --version` should report `10.0.405`. Then restore and build the solution:
+
+```bash
+dotnet restore Candoumbe.Types.slnx
+dotnet build Candoumbe.Types.slnx --no-restore
+```
+
+The repository's `build.sh` (or `build.cmd` on Windows) restores the pinned local
+.NET tools automatically. To run the same compile and unit-test pipeline used by
+the project, use:
+
+```bash
+./build.sh UnitTests
+```
+
+On Windows, run `.\build.cmd UnitTests` from Command Prompt or PowerShell.
+Alternatively, with .NET SDK 10, run tests directly with:
+
+```bash
+dotnet test --solution Candoumbe.Types.slnx
+```
 
 ## Using the issue tracker
 
@@ -66,7 +102,7 @@ Guidelines for bug reports:
    reported.
 
 2. **Check if the issue has been fixed** &mdash; try to reproduce it using the
-   latest `master` or development branch in the repository.
+   latest `develop` branch in the repository.
 
 3. **Isolate the problem** &mdash; ideally create an
    [SSCCE](http://www.sscce.org/) and a live example.
@@ -130,39 +166,35 @@ included in the project:
    and configure the remotes:
 
    ```bash
-   # Clone your fork of the repo into the current directory
-   git clone https://github.com/<your-username>/<this-repro-name>.git
-   # Navigate to the newly cloned directory
-   cd <folder-name>
-   # Assign the original repo to a remote called "upstream"
-   git remote add upstream https://github.com/candoumbe/<this-repro-name>.git
+   git clone https://github.com/<your-username>/Candoumbe.Types.git
+   cd Candoumbe.Types
+   git remote add upstream https://github.com/candoumbe/Candoumbe.Types.git
    ```
 
 2. If you cloned a while ago, get the latest changes from upstream:
 
    ```bash
-   git checkout master
-   git pull upstream master
+   git fetch upstream
    ```
 
-3. Create a new topic branch (off the main project development branch) to
-   contain your feature, change, or fix:
+3. Create a topic branch from the project's development branch, `develop`:
 
    ```bash
-   git checkout -b <topic-branch-name>
+   git switch -c feature/<topic-branch-name> upstream/develop
    ```
 
 4. Commit your changes in logical chunks. Please adhere to these [git commit
-   message guidelines](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)
-   or your code is unlikely be merged into the main project. Use Git's
-   [interactive rebase](https://help.github.com/articles/interactive-rebase)
-   feature to tidy up your commits before making them public. Also, prepend name of the feature
-   to the commit message. For instance: "SCSS: Fixes compiler results for IFileListener.\nFixes `#123`"
+   message guidelines](https://www.conventionalcommits.org/) and keep commits
+   focused. Use Git's
+   [interactive rebase](https://git-scm.com/docs/git-rebase#_interactive_mode)
+   to tidy up commits before publishing them. For example:
+   `fix(calendar): correct range intersection (#123)`.
 
 5. Locally merge (or rebase) the upstream development branch into your topic branch:
 
    ```bash
-   git pull [--rebase] upstream master
+   git fetch upstream
+   git rebase upstream/develop
    ```
 
 6. Push your topic branch up to your fork:
@@ -172,7 +204,7 @@ included in the project:
    ```
 
 7. [Open a Pull Request](https://help.github.com/articles/using-pull-requests/)
-    with a clear title and description against the `master` branch.
+    with a clear title and description against the `develop` branch.
 
 
 ## Code guidelines
