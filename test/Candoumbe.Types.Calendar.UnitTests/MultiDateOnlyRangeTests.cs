@@ -276,7 +276,7 @@ public class MultiDateOnlyRangeTests(ITestOutputHelper outputHelper)
     }
 
     public static TheoryData<MultiDateOnlyRange, DateOnlyRange, bool> CoversCases
-        => new()    
+        => new()
         {
             /*
              * multirange : ----------------------
@@ -350,7 +350,7 @@ public class MultiDateOnlyRangeTests(ITestOutputHelper outputHelper)
                 MultiDateOnlyRange.Empty,
                 MultiDateOnlyRange.Infinite
             },
-    
+
             {
                 new MultiDateOnlyRange(new DateOnlyRange(DateOnly.FromDateTime(27.March(1900)), DateOnly.FromDateTime(6.January(2071))),
                                        new DateOnlyRange(DateOnly.FromDateTime(17.March(2079)), DateOnly.FromDateTime(2.February(2084)))),
