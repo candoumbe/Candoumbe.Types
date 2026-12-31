@@ -20,9 +20,7 @@ namespace Candoumbe.Types.Calendar.UnitTests;
 public class MultiDateOnlyRangeTests(ITestOutputHelper outputHelper)
 {
     public static TheoryData<DateOnlyRange[], Expression<Func<MultiDateOnlyRange, bool>>> ConstructorCases
-    {
-        get =>
-            new()
+        =>  new()
             {
                 {
                     [],
@@ -123,7 +121,6 @@ public class MultiDateOnlyRangeTests(ITestOutputHelper outputHelper)
                                   DateOnly.FromDateTime(18.April(2014))))
                 }
             };
-    }
 
     [Property(Arbitrary = [typeof(ValueGenerators)])]
     public void Given_a_non_null_instance_When_adding_a_null_DateOnlyRange_Then_Add_should_throw_ArgumentNullException(MultiDateOnlyRange multiDateOnlyRange)
@@ -278,21 +275,19 @@ public class MultiDateOnlyRangeTests(ITestOutputHelper outputHelper)
         actual.Should().Equal(expected);
     }
 
-    public static IEnumerable<object[]> CoversCases
-    {
-        get
+    public static TheoryData<MultiDateOnlyRange, DateOnlyRange, bool> CoversCases
+        => new()    
         {
             /*
              * multirange : ----------------------
              * current    : ----------------------
              * expected   : true
              */
-            yield return
-            [
+            {
                 new MultiDateOnlyRange(DateOnlyRange.Infinite),
                 DateOnlyRange.Infinite,
                 true
-            ];
+            },
 
             /*
              * multirange :       |--------|
@@ -300,15 +295,13 @@ public class MultiDateOnlyRangeTests(ITestOutputHelper outputHelper)
              * current    :   |-----|
              * expected   : false
              */
-            yield return
-            [
+            {
                 new MultiDateOnlyRange(new DateOnlyRange(DateOnly.FromDateTime(6.April(2014)), DateOnly.FromDateTime(9.April(2014))),
                                        new DateOnlyRange(DateOnly.FromDateTime(10.April(2014)), DateOnly.FromDateTime(12.April(2014)))),
                 new DateOnlyRange(DateOnly.FromDateTime(8.April(2014)), DateOnly.FromDateTime(11.April(2014))),
                 false
-            ];
-        }
-    }
+            }
+        };
 
     [Theory]
     [MemberData(nameof(CoversCases))]
@@ -349,28 +342,24 @@ public class MultiDateOnlyRangeTests(ITestOutputHelper outputHelper)
         actual.Should().BeEquivalentTo(range);
     }
 
-    public static IEnumerable<object[]> UnionCases
-    {
-        get
+    public static TheoryData<MultiDateOnlyRange, MultiDateOnlyRange, MultiDateOnlyRange> UnionCases
+        => new()
         {
-            yield return
-            [
+            {
                 MultiDateOnlyRange.Infinite,
                 MultiDateOnlyRange.Empty,
                 MultiDateOnlyRange.Infinite
-            ];
-
-            yield return
-            [
+            },
+    
+            {
                 new MultiDateOnlyRange(new DateOnlyRange(DateOnly.FromDateTime(27.March(1900)), DateOnly.FromDateTime(6.January(2071))),
                                        new DateOnlyRange(DateOnly.FromDateTime(17.March(2079)), DateOnly.FromDateTime(2.February(2084)))),
                 new MultiDateOnlyRange(DateOnlyRange.UpTo(DateOnly.FromDateTime(27.March(1900))),
                                        new DateOnlyRange(DateOnly.FromDateTime(6.January(2071)), DateOnly.FromDateTime(17.March(2079))),
                                        DateOnlyRange.DownTo(DateOnly.FromDateTime(2.February(2084)))),
                 MultiDateOnlyRange.Infinite
-            ];
-        }
-    }
+            }
+        };
 
     [Theory]
     [MemberData(nameof(UnionCases))]

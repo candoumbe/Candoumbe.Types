@@ -333,8 +333,7 @@ public class DateTimeRangeTests(ITestOutputHelper outputHelper)
     }
 
     public static TheoryData<DateTimeRange, DateTimeRange, DateTimeRange> MergeCases
-    {
-        get =>
+         =>
             new()
             {
                 /*
@@ -403,7 +402,6 @@ public class DateTimeRangeTests(ITestOutputHelper outputHelper)
                     new DateTimeRange(1.January(1990), 6.January(1990))
                 }
             };
-    }
 
     [Theory]
     [MemberData(nameof(MergeCases))]
@@ -412,7 +410,7 @@ public class DateTimeRangeTests(ITestOutputHelper outputHelper)
         // Act
         DateTimeRange actual = current.Merge(other);
         outputHelper.WriteLine($"Result: {actual}");
-
+ 
         // Assert
         actual.Should().Be(expected);
     }
