@@ -194,11 +194,9 @@ public class Pipelines : EnhancedBuild,
     IEnumerable<Project> IUnitTest.UnitTestsProjects => this.Get<IHaveSolution>().Solution.GetAllProjects("*.UnitTests");
 
     ///<inheritdoc/>
-    Configure<DotNetTestSettings, (Project project, string framework)> IUnitTest.ProjectUnitTestSettings => (settings, unitTestRunContext) => settings
-        .ResetProjectFile()
-        .ClearLoggers()
-        .SetProcessAdditionalArguments($"--project {unitTestRunContext.project.Path}");
-
+    Configure<DotNetTestSettings, (Project project, string framework)> IUnitTest.ProjectUnitTestSettings => (settings, _) => settings
+        // Microsoft.Testing.Platform rejects the '--logger' option added by default
+        .ClearLoggers();
 
     /// <summary>
     /// Architectural test projects
