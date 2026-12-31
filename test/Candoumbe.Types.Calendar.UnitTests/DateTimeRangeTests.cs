@@ -410,7 +410,7 @@ public class DateTimeRangeTests(ITestOutputHelper outputHelper)
         // Act
         DateTimeRange actual = current.Merge(other);
         outputHelper.WriteLine($"Result: {actual}");
- 
+
         // Assert
         actual.Should().Be(expected);
     }
